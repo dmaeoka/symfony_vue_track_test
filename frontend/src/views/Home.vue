@@ -33,7 +33,7 @@ const loadTracks = async () => {
   await trackStore.fetchTracks(page);
 
   if (trackStore.tracks.length === 0 && page > 1) {
-    router.push({ path: '/track/', query: { page: page - 1 } });
+    router.push({ name: 'home', query: { page: page - 1 } });
   }
 };
 
@@ -63,7 +63,7 @@ watch(
       <div v-else>
         <div class="relative overflow-hidden bg-white shadow-md sm:rounded-lg">
           <div class="flex items-center justify-between p-4">
-            <AddTrack @submitted="loadTracks" />
+            <AddTrack />
           </div>
 
           <!-- Table -->
@@ -85,7 +85,6 @@ watch(
                   v-for="track in trackStore.tracks"
                   :key="track.id"
                   :track="track"
-                  @submitted="loadTracks"
                   @edit="openEditModal"
                 />
               </tbody>
@@ -107,7 +106,7 @@ watch(
             <ul class="inline-flex -space-x-px">
               <li>
                 <router-link
-                  :to="`/track/?page=${trackStore.pagination.current_page - 1}`"
+                  :to="{ name: 'home', query: { page: trackStore.pagination.current_page - 1 } }"
                   :class="[
                     'flex items-center justify-center h-full py-1.5 px-3 ml-0 text-gray-500 bg-white rounded-l-lg border border-gray-300 hover:bg-gray-100 hover:text-gray-700',
                     trackStore.pagination.current_page <= 1
@@ -123,7 +122,7 @@ watch(
               </li>
               <li>
                 <router-link
-                  :to="`/track/?page=${trackStore.pagination.current_page + 1}`"
+                  :to="{ name: 'home', query: { page: trackStore.pagination.current_page + 1 } }"
                   :class="[
                     'flex items-center justify-center h-full py-1.5 px-3 leading-tight text-gray-500 bg-white rounded-r-lg border border-gray-300 hover:bg-gray-100 hover:text-gray-700',
                     (trackStore.pagination.current_page >= trackStore.pagination.total_pages)
@@ -155,7 +154,7 @@ watch(
         title="Edit Track"
         :track="trackToEdit"
         @closemodal="() => modalInstance?.hide()"
-        @submitted="() => { modalInstance?.hide(); loadTracks(); }"
+        @submitted="() => { modalInstance?.hide(); }"
       />
     </div>
   </section>
